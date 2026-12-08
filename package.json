@@ -1,0 +1,8 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "scripts": {
+    "dev": "bun build.ts --serve",
+    "build": "bun build.ts"
+  }
+}
