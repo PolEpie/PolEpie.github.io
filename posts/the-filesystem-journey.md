@@ -1,6 +1,6 @@
 ---
 title: The filesystem journey
-date: 2026-12-08
+date: 2026-10-07
 description: How a slow shader check in s&box led me to a filesystem problem I had already seen in Garry's Mod, and how my shader compile went from 20 minutes to 20 seconds.
 ---
 
@@ -14,7 +14,7 @@ I opened [an issue about it](https://github.com/Facepunch/sbox-public/issues/116
 
 ## Part 2: a problem I had seen before
 
-A few months later I was determined to understand it, and I spent a night on it. The problem was deeper than shaders: it was `filesystem_stdio`, the engine's file system. I had already seen the same thing in Garry's Mod while reading through [HolyLib](https://github.com/RaphaelIT7/gmod-holylib).
+A few months later I was determined to understand it, and I spent a night on it. The problem was deeper than shaders: it was `filesystem_stdio`, the engine's file system. I had already seen the same thing in Garry's Mod while contributing to [HolyLib](https://github.com/RaphaelIT7/gmod-holylib).
 
 The engine keeps a list of search paths: your project, every Library you add, every mount, the core content and more. When you ask for a file by relative path, it tries every search path in order until one has it. It never remembers where it found a file, and it never remembers that a file wasn't there.
 

@@ -1,6 +1,6 @@
 ---
 title: A simple issue often hides a cascade of bugs
-date: 2026-12-08
+date: 2026-06-27
 description: 'A report that just said "my trees don''t show up" turned out to be four separate bugs in the clutter and MapInstance systems of s&box.'
 ---
 
