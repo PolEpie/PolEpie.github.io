@@ -1,7 +1,7 @@
 ---
 title: The filesystem journey
 date: 2026-10-07
-description: How a slow shader check in s&box led me to a filesystem problem I had already seen in Garry's Mod, and how my shader compile went from 20 minutes to 20 seconds.
+description: How a filesystem fix cut my shader compile from 20 minutes to 20 seconds.
 ---
 
 This one started small: opening my s&box project felt slow. It took me a few months, and two issues on GitHub, to work out why.

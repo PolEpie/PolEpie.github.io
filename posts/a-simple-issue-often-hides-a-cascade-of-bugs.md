@@ -1,7 +1,7 @@
 ---
 title: A simple issue often hides a cascade of bugs
 date: 2026-06-27
-description: 'A report that just said "my trees don''t show up" turned out to be four separate bugs in the clutter and MapInstance systems of s&box.'
+description: One report about missing trees led me to four separate bugs in s&box.
 ---
 
 "The trees don't show up." That was the whole bug report. It took four fixes and two pull requests to make it true.

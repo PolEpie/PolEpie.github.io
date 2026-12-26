@@ -1,7 +1,7 @@
 ---
 title: The terrain bug only AMD could see
 date: 2026-08-21
-description: A terrain glitch that only showed up on two AMD cards, the ugly workaround I almost shipped, and the one-line idea that actually fixed it.
+description: Two graphics cards, a glitch I couldn’t reproduce and a one-line fix.
 ---
 
 This is the story of a bug I couldn't see, a fix I didn't understand, and a code review that changed how I work.

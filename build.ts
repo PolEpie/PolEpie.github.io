@@ -1,5 +1,5 @@
 // Builds the site into dist/. `bun build.ts --serve` also rebuilds on change and serves on http://localhost:3000.
-import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, watch, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, watch, writeFileSync } from "node:fs";
 
 const site = {
   name: "Pol Epié",
@@ -30,20 +30,18 @@ function layout(title: string, description: string, body: string) {
 <meta property="og:description" content="${esc(description)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,60,500;1,60,500&amp;display=swap">
 <link rel="stylesheet" href="${b}style.css">
 </head>
-<body>
-<header class="nav">
-  <div class="wrap nav-inner">
-    <a class="brand" href="${b}"><span class="brand-mark">PE</span><span class="brand-name">${esc(site.name)}</span></a>
-    <nav><a href="#story">Story</a><a href="${b}#projects">Projects</a><a href="${b}blog/">Blog</a><a href="${b}#contact">Contact</a></nav>
-  </div>
+<body id="top">
+<header class="masthead wrap">
+  <a class="brand" href="${b}"><img src="${b}me.jpg" width="38" height="38" alt="">${esc(site.name)}</a>
+  <nav><a href="${b}blog/">Writing</a><a href="${b}#projects">Projects</a><a href="${b}#story">My story</a><a href="${b}#contact">Contact</a></nav>
 </header>
 <main>
 ${body}
 </main>
-<footer class="footer"><div class="wrap"><span>© ${new Date().getFullYear()} ${esc(site.name)}</span><a href="https://github.com/PolEpie" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></footer>
+<footer class="wrap"><span>© ${new Date().getFullYear()} ${esc(site.name)}</span><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
 `;
@@ -76,11 +74,14 @@ function readPosts(): Post[] {
 
 const postList = (posts: Post[]) =>
   `<ul class="posts">${posts
-    .map(
-      p => `<li><a href="${site.base}blog/${p.slug}/"><time datetime="${p.date}">${formatDate(p.date)}</time><span><span class="post-title">${esc(p.title)}</span>${
-        p.description ? `<span class="post-desc">${esc(p.description)}</span>` : ""
-      }</span><span class="arrow">→</span></a></li>`,
-    )
+    .map(p => {
+      const art = `blog/${p.slug}.webp`;
+      return `<li><a href="${site.base}blog/${p.slug}/">
+        ${existsSync(`public/${art}`) ? `<img src="${site.base}${art}" width="100" height="72" alt="">` : ""}
+        <span class="summary"><strong>${esc(p.title)}</strong>${p.description ? `<span>${esc(p.description)}</span>` : ""}</span>
+        <time datetime="${p.date}">${formatDate(p.date)}</time>
+      </a></li>`;
+    })
     .join("")}</ul>`;
 
 function write(path: string, html: string) {
@@ -102,13 +103,13 @@ function build() {
   write(
     `${out}/blog/index.html`,
     layout(
-      `Blog | ${site.name}`,
-      `Posts by ${site.name}.`,
-      `<section class="wrap-narrow page-top"><h1 class="page-title">Blog</h1><p class="page-sub">Notes on engines, rendering and making things fast.</p>${postList(posts)}</section>`,
+      `Writing | ${site.name}`,
+      `Posts by ${site.name} on game engines, rendering and performance.`,
+      `<section class="wrap archive"><h1>Writing</h1>${postList(posts)}</section>`,
     ),
   );
   for (const p of posts) {
-    const body = `<article class="wrap-narrow page-top"><a class="back" href="${site.base}blog/">← All posts</a><header class="post-head"><time datetime="${p.date}">${formatDate(p.date)}</time><h1>${esc(p.title)}</h1>${
+    const body = `<article class="wrap"><a class="back" href="${site.base}blog/">← All posts</a><header class="post-head"><time datetime="${p.date}">${formatDate(p.date)}</time><h1>${esc(p.title)}</h1>${
       p.description ? `<p class="lead">${esc(p.description)}</p>` : ""
     }</header><div class="prose">${p.html}</div></article>`;
     write(`${out}/blog/${p.slug}/index.html`, layout(`${p.title} | ${site.name}`, p.description || p.title, body));
